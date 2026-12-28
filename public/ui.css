@@ -1,0 +1,79 @@
+/* Essenza UI layer: animations, hover polish, cart & payment styling. Page colours/layout untouched. */
+html{scroll-behavior:smooth}
+body{animation:essIn .6s ease both}
+@keyframes essIn{from{opacity:0}to{opacity:1}}
+@keyframes essRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes essPop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes essSpin{to{transform:rotate(360deg)}}
+/* variables some pages used but never defined (this made buttons turn white/invisible on hover) */
+.ess-vars{--color-text:#3a2e28;--color-gold:#a3824f;--color-muted:#8d7f74;--color-card:#fffdf9;--font-display:'Cormorant Garamond','Times New Roman',serif;--font-body:Jost,Arial,sans-serif}
+.ess-vars:not(.ess-home) .btn-add:hover{background:#4b3a32;color:#fff;border-color:#4b3a32}
+.ess-home .btn-add:hover{color:#111}
+.ess-home .btn-submit{background:#4b3a32;color:#fff}.ess-home .btn-submit:hover{background:#a3824f;color:#fff}
+/* scroll reveal (class added by JS, removed after the animation so hover still works) */
+.reveal{opacity:0}.reveal.in{animation:essRise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+/* smooth hover everywhere */
+.perfume-card,.collection-card,.entry,.promo-banner{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s,background-color .3s}
+.perfume-img-wrap,.collection-card{overflow:hidden}
+.perfume-img-wrap img,.collection-card img,.entry-visual img{transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .4s}
+.collection-card:hover img{transform:scale(1.08)}
+.btn-add,.btn,.btn-submit,.btn-send,.hero-cta,.first,button{transition:transform .25s,background-color .25s,color .25s,box-shadow .25s,border-color .25s}
+.btn-add:hover,.btn-submit:hover,.btn-send:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px rgba(75,58,50,.55)}
+.btn-add:active,.btn:active,.btn-submit:active{transform:scale(.95)}
+.btn-add.done{background:#2f7d4f!important;color:#fff!important;border-color:#2f7d4f!important}
+.first{cursor:pointer}.first:hover{transform:translateY(-2px)}
+.nav-link{position:relative}
+.nav-link::after{content:"";position:absolute;left:50%;bottom:2px;width:0;height:2px;background:currentColor;transition:width .3s,left .3s}
+.nav-link:hover::after{width:70%;left:15%}
+.Login1 button.bump{animation:essPop .5s}
+a{transition:color .25s}
+/* login / register buttons in the home navbar */
+#authNav{display:flex;gap:8px;align-items:center;list-style:none}
+.ess-nav-btn{padding:6px 16px;border:1.5px solid rgb(100,47,9);border-radius:30px;color:rgb(100,47,9);text-decoration:none;font-size:.9rem;font-weight:500;white-space:nowrap;transition:.25s}
+.ess-nav-btn:hover{background:rgb(100,47,9);color:#fff;transform:translateY(-2px)}
+.ess-nav-btn.fill{background:rgb(100,47,9);color:#fff}.ess-nav-btn.fill:hover{background:#a3824f;border-color:#a3824f}
+/* cart + checkout */
+#cart-root{padding-top:90px;color:#3a2e28;font-family:Jost,Arial,sans-serif}
+#cart-root .perfume-card{margin-top:0;animation:essRise .6s both}
+.cart-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}
+.cart-top h2{margin:0;font-family:'Cormorant Garamond','Times New Roman',serif;font-size:2.4rem;color:#4b3a32}.cart-top small{font-size:1rem;color:#8d7f74}
+.ess-btn{display:inline-block;padding:11px 26px;border-radius:40px;background:#4b3a32;color:#fff;border:1.5px solid #4b3a32;text-decoration:none;font-weight:500;cursor:pointer;transition:.25s}
+.ess-btn:hover{background:#6b4a3a;color:#fff;transform:translateY(-2px);box-shadow:0 8px 18px -8px #4b3a32}
+.ess-btn.ghost{background:transparent;color:#4b3a32}.ess-btn.ghost:hover{background:#4b3a32;color:#fff}
+.qty{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}.qty .btn-add{padding:.25rem .7rem}
+.rm{background:none;border:0;color:#9b2c2c;font-size:.8rem;text-decoration:underline;cursor:pointer;padding:0;margin-top:6px}
+.checkout{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin:52px 0 70px;align-items:start}
+@media(max-width:860px){.checkout{grid-template-columns:1fr}}
+.co-card{background:#fffdf9;border:1px solid rgba(201,166,107,.35);border-radius:20px;padding:28px;box-shadow:0 14px 36px -22px rgba(75,58,50,.5);animation:essRise .7s both}
+.co-card h3{font-family:'Cormorant Garamond','Times New Roman',serif;font-size:1.7rem;color:#4b3a32;margin-bottom:16px}
+.co-card input,.co-card textarea{width:100%;padding:12px 14px;margin-bottom:12px;border:1.5px solid #e0cfb8;border-radius:12px;background:#fff;font:inherit;transition:.25s}
+.co-card input:focus,.co-card textarea:focus{outline:0;border-color:#a3824f;box-shadow:0 0 0 4px rgba(163,130,79,.18)}
+.sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px dashed #e0cfb8;font-variant-numeric:tabular-nums}
+.sum-row span:first-child{color:#6b5d52}.sum-row b{text-align:right;white-space:nowrap}
+.sum-total{border:0;border-top:2px solid #4b3a32;margin-top:6px;padding-top:14px;font-size:1.45rem}.sum-total span:first-child{color:#4b3a32;font-weight:600}
+.pay-opt{display:flex;gap:14px;align-items:center;border:1.5px solid #e0cfb8;border-radius:14px;padding:14px 16px;margin-bottom:12px;cursor:pointer;background:#fff;transition:.25s}
+.pay-opt:hover{border-color:#a3824f;transform:translateY(-2px);box-shadow:0 8px 18px -12px rgba(75,58,50,.6)}
+.pay-opt:has(input:checked){border-color:#4b3a32;background:#fbf4ea;box-shadow:0 0 0 4px rgba(75,58,50,.1)}
+.pay-opt input{width:auto;margin:0;accent-color:#4b3a32}.pay-ico{font-size:1.6rem}.pay-opt small{display:block;color:#8d7f74}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.chips i{font-style:normal;font-size:.68rem;padding:2px 8px;border-radius:6px;background:#efe3d0;color:#4b3a32}
+.pay-btn{width:100%;padding:15px;border:0;border-radius:50px;background:linear-gradient(135deg,#4b3a32,#7a5442);color:#fff;font-size:1.05rem;letter-spacing:.03em;cursor:pointer;margin-top:8px;transition:.3s}
+.pay-btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -12px #4b3a32}.pay-btn:disabled{opacity:.7;cursor:wait}
+.pay-btn.load::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;vertical-align:-2px;animation:essSpin .7s linear infinite}
+.secure{text-align:center;color:#8d7f74;font-size:.82rem;margin:12px 0 0}
+.empty{text-align:center;padding:60px 20px;animation:essRise .6s both}.empty-ico{font-size:64px}.empty h3{font-family:'Cormorant Garamond','Times New Roman',serif;font-size:2rem;color:#4b3a32}
+.ok-check{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:#2f7d4f;color:#fff;font-size:44px;display:grid;place-items:center;animation:essPop .7s}
+.empty .ess-btn{margin:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1}}
+
+/* fragrance quick view, stock tags, sold out */
+.perfume-img-wrap{position:relative}.qv-open{cursor:pointer}
+.stock-tag{position:absolute;top:10px;left:10px;background:#9b2c2c;color:#fff;font:500 .72rem Jost,Arial,sans-serif;padding:4px 11px;border-radius:20px;letter-spacing:.03em}
+.btn-add.soldout,.btn-add.soldout:hover{background:#d9d2c8!important;color:#8d7f74!important;border-color:#d9d2c8!important;cursor:not-allowed;transform:none;box-shadow:none}
+.qv{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;padding:18px;background:rgba(42,31,27,.55);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}.qv.show{opacity:1}
+.qv-box{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:800px;width:100%;max-height:90vh;overflow:auto;background:#fffdf9;border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1);font-family:Jost,Arial,sans-serif;color:#3a2e28}
+.qv.show .qv-box{transform:none}.qv-box>img{width:100%;height:100%;min-height:300px;object-fit:cover;background:#f1e5d3}
+.qv-info{padding:34px 30px;display:flex;flex-direction:column;gap:10px;justify-content:center}.qv-info small{color:#a3824f;letter-spacing:2px;text-transform:uppercase}
+.qv-info h3{font-family:'Cormorant Garamond','Times New Roman',serif;font-size:2.2rem;color:#4b3a32;margin:0}.qv-info p{margin:0}.qv-notes{color:#6b5d52}
+.qv-row{display:flex;justify-content:space-between;align-items:center;font-size:1.4rem}.qv-stock{font-size:.85rem;color:#2f7d4f}.qv-stock.low{color:#9b2c2c}
+.qv-x{position:absolute;top:12px;right:14px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#4b3a32;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+@media(max-width:640px){.qv-box{grid-template-columns:1fr}.qv-box>img{min-height:220px;max-height:260px}}

@@ -1,0 +1,1 @@
+{% if o.is_cancelled %}<span class="bd bad">Cancelled{% if o.cancelled_by %} · by {{o.cancelled_by}}{% endif %}</span>{% if o.refund_due %} <span class="bd warn">Refund in progress</span>{% endif %}{% else %}<div class="steps">{% for s in o.steps %}<div class="st {{s.cls}}"><i>{{s.mark}}</i>{{s.name}}</div>{% endfor %}</div>{% endif %}

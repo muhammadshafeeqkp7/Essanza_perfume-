@@ -1,0 +1,42 @@
+/* Two-tier header: slim top bar (Login / Register / Enquire / Bag) + each page's own navbar. The top bar takes the colours of the page so both read as one header. */
+body{--et-h:54px;--et-bg:#2a1f1b;--et-fg:#f3e9dc;--et-ac:#c9a66b;--et-on:#2a1f1b;--et-line:rgba(201,166,107,.3)}
+body.ess-t-light{--et-bg:#f9efe2;--et-fg:#5a3517;--et-ac:#8a4b1f;--et-on:#fff;--et-line:#efcfb4}
+body.ess-t-dark{--et-bg:#07070a;--et-fg:#c9c9d6;--et-ac:#d4af37;--et-on:#111;--et-line:rgba(212,175,55,.28)}
+body.ess-t-glass{--et-bg:rgba(10,8,8,.4);--et-fg:#fff;--et-ac:#e6b94a;--et-on:#111;--et-line:rgba(255,255,255,.22)}
+body.ess-t-sky{--et-bg:#86bccd;--et-fg:#12202a;--et-ac:#12202a;--et-on:#fff;--et-line:rgba(0,0,0,.14)}
+#essTop{position:fixed;top:0;left:0;right:0;height:var(--et-h);z-index:1100;background:var(--et-bg);color:var(--et-fg);border-bottom:1px solid var(--et-line);font:500 16px/1 Jost,Arial,sans-serif;letter-spacing:.3px}
+body.ess-t-glass #essTop{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#essTop .et-in{height:100%;padding:0 40px;display:flex;align-items:center;gap:18px}
+.et-tag{opacity:.85;font-style:italic;letter-spacing:.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.et-act,.et-auth{display:flex;align-items:center;gap:8px}.et-act{margin-left:auto}
+.et-act a{display:inline-flex;align-items:center;height:38px;padding:0 22px;border:1px solid transparent;border-radius:30px;color:var(--et-fg);text-decoration:none;white-space:nowrap;transition:color .25s,background-color .25s,border-color .25s,transform .25s}
+.et-act a:hover{color:var(--et-ac)}
+#essTop .et-btn{border-color:var(--et-ac);color:var(--et-ac)}
+#essTop .et-btn:hover,#essTop .et-btn.fill{background:var(--et-ac);color:var(--et-on)}
+#essTop .et-btn:hover{transform:translateY(-1px)}#essTop .et-btn.fill:hover{filter:brightness(1.12)}
+.et-bag b{display:inline-block;min-width:22px;height:22px;line-height:22px;margin-left:8px;border-radius:11px;background:var(--et-ac);color:var(--et-on);text-align:center;font-size:13px}.et-bag b:empty{display:none}
+.et-bag.bump{animation:essPop .5s}
+body.ess-hdr{padding-top:var(--et-h)}
+body.ess-hdr .navbar{top:var(--et-h)!important}
+@media(max-width:820px){body{--et-h:48px}.et-tag{display:none}#essTop .et-in{padding:0 8px;justify-content:center}.et-act{margin:0;gap:4px}.et-act a{height:34px;padding:0 13px;font-size:14px}}
+/* second nav for pages that have no navbar of their own (enquiry page, login, register, account, admin) */
+#essNav2{position:sticky;top:var(--et-h);z-index:1050;display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px;padding:18px 48px;background:#fffdf9;border-bottom:1px solid #f1ceb6;box-shadow:0 1px 5px rgba(75,58,50,.35)}
+#essNav2 .brand{margin-right:auto;font:italic bold 42px 'Times New Roman',serif;letter-spacing:3px;color:rgb(100,47,9);text-decoration:none}
+#essNav2 a:not(.brand){position:relative;color:rgb(100,47,9);text-decoration:none;font:19px Arial,Helvetica,sans-serif;padding:6px 0}
+#essNav2 a:not(.brand)::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:2px;background:#c9a66b;transition:width .3s,left .3s}
+#essNav2 a:not(.brand):hover::after,#essNav2 a.active::after{width:100%;left:0}
+@media(max-width:700px){#essNav2{padding:12px 16px}#essNav2 .brand{font-size:32px}#essNav2 a:not(.brand){font-size:16px}}
+/* buttons that contain a link: whole button is clickable and the text follows the button's own hover colour */
+button.has-a{position:relative}
+button a,button a:hover{color:inherit;text-decoration:none}
+button.has-a>a::after{content:"";position:absolute;inset:0}
+/* index headings above the chip bars */
+.ess-sub{text-align:center;font:italic 1.5rem 'Times New Roman',serif;color:rgb(100,47,9);margin:6px 0 2px}
+a.first{display:inline-block;text-decoration:none;color:inherit;line-height:18px}
+a.first.still{color:#fff}
+/* fragrance-family chips on Men / Women / Unisex pages */
+.ess-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 30px}
+.ess-chips .first{padding:6px 20px;border:1px solid #d4af37;border-radius:30px;color:#d4af37;background:transparent;font:500 13px Jost,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.25s}
+.ess-chips .first:hover,.ess-chips .first.still{background:#d4af37;color:#111}
+.ess-wa{display:inline-block;margin-top:12px;padding:9px 20px;border-radius:30px;background:#25d366;color:#fff;text-decoration:none;font-weight:500;transition:.25s}.ess-wa:hover{background:#1da851;color:#fff;transform:translateY(-2px)}
+section[id],main[id],div[id="collection"]{scroll-margin-top:150px}

@@ -1,0 +1,8 @@
+{% extends "_base.html" %}{% block title %}Order #{{o.id}} - Essenza{% endblock %}
+{% block body %}<div class="panel mx-auto" style="max-width:820px"><h2>Order #{{o.id}} <span class="bd {{o.pay_cls}}">{{o.pay|title}}</span></h2><small class="text-muted">Placed {{o.created|date:"d M Y, H:i"}}</small>
+{% include "_steps.html" %}
+{% if not o.is_cancelled %}<div class="p-3 my-3 rounded-3" style="background:#f7f1e7"><h5 class="mb-2">📍 Where is my order?</h5>
+{% if o.courier or o.tracking or o.note %}<div>{% if o.courier %}Courier: <b>{{o.courier}}</b><br>{% endif %}{% if o.tracking %}Tracking no: <b>{{o.tracking}}</b><br>{% endif %}{% if o.note %}Update: <b>{{o.note}}</b>{% endif %}</div>
+{% else %}<div>Current status: <b>{{o.ship|title}}</b>. Courier details will appear here once your order is shipped.</div>{% endif %}</div>{% endif %}
+<h5 class="mt-4">Items</h5>{% include "_items.html" %}<h5 class="mt-4">Delivery to</h5><p>{{o.name}} · {{o.phone}}<br>{{o.address}}</p>
+<a class="btn ess rounded-pill px-4" href="/">← Continue Shopping</a>{% if o.can_cancel %} <button class="btn btn-outline-danger rounded-pill px-4" data-cancel="{{o.token}}">Cancel order</button>{% endif %}</div>{% endblock %}

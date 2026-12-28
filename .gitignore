@@ -1,0 +1,5 @@
+.env
+*.sqlite3
+__pycache__/
+staticfiles/
+ADMIN_LOGIN.txt
